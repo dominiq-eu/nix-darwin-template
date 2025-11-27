@@ -1,7 +1,7 @@
 # README.md
 
-This repository provides a minimal, team-friendly template for managing macOS
-development environments using Nix, flakes, and nix-darwin.
+This repository provides a template for managing homebrew apps and terminal
+programs for macOS using Nix, flakes, and nix-darwin.
 
 The goal is a reproducible, shareable macOS setup that can be installed and
 updated reliably across multiple machines.
