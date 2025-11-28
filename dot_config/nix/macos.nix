@@ -5,12 +5,15 @@
   ...
 }:
 let
-  ##########################################
+  #############################################################################
   # 1. macOS Defaults
-  ##########################################
+  #
+  # This section is for configuring your macOS system. Have a look at
+  # https://nix-darwin.github.io/nix-darwin/manual/
+  # for all supported configuration keys on macOS
+  #
+  #############################################################################
   macosSettings = userName: {
-    # Configuration Options
-    # https://nix-darwin.github.io/nix-darwin/manual/
 
     # Enable alternative shell support in nix-darwin.
     # programs.fish.enable = true;
@@ -54,9 +57,12 @@ let
     '';
   };
 
-  ##########################################
+  #############################################################################
   # 2. macOS Packages (in addition to ./packages.nix)
-  ##########################################
+  #
+  # Add your macOS specific packages and package overlays
+  #
+  #############################################################################
   macosPackages = {
     environment.systemPackages = with pkgs; [
     ];
@@ -68,9 +74,12 @@ let
     # environment.systemPackages = with pkgs; [ ];
   };
 
-  ##########################################
+  #############################################################################
   # 3. Homebrew Casks
-  ##########################################
+  #
+  # Configure homebrew
+  #
+  #############################################################################
   macosCasks = {
     homebrew = {
       enable = true;
@@ -84,7 +93,7 @@ let
       brews = [
       ];
 
-      # Homebrew MacOS apps
+      # Graphical Homebrew MacOS apps
       casks = [
         "applite" # Homebrew app store ui
         "appcleaner" # Remove installed macos apps with depending files
@@ -97,9 +106,12 @@ let
     };
   };
 
-  ##########################################
+  #############################################################################
   # 4. Generische Machine-Config
-  ##########################################
+  #
+  # This is boilerplate.
+  #
+  #############################################################################
   machineConfig =
     userName:
     {
@@ -110,7 +122,8 @@ let
         # Migrate brew to nix
         autoMigrate = true;
 
-        # Apple Silicon Only: Also install Homebrew under the default Intel prefix for Rosetta 2
+        # Apple Silicon Only: Also install Homebrew under the default Intel
+        # prefix for Rosetta 2
         enableRosetta = true;
 
         # User owning the Homebrew prefix
@@ -124,7 +137,8 @@ let
 
         # Optional: Enable fully-declarative tap management
         #
-        # With mutableTaps disabled, taps can no longer be added imperatively with `brew tap`.
+        # With mutableTaps disabled, taps can no longer be added imperatively
+        # with `brew tap`.
         mutableTaps = false;
       };
     }
@@ -134,9 +148,13 @@ let
 
 in
 {
-  ##########################################
+  #############################################################################
   # 5. Hosts
-  ##########################################
+  #
+  # You need to configure your hosts here. Every host is defined by it's
+  # hostname and username. You get the hostname of your machine with `hostname`
+  #
+  #############################################################################
   hosts = [
     {
       hostname = "<YOUR_HOST_NAME>";
